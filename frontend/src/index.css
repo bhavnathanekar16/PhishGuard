@@ -1,0 +1,595 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  background: #f5f7fb;
+  color: #172033;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.header {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e9f0;
+  padding: 18px 7%;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eaf4ff;
+  color: #1769aa;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.brand p {
+  margin: 3px 0 0;
+  color: #697386;
+  font-size: 13px;
+}
+
+
+/* ============================================================
+   MAIN
+   ============================================================ */
+
+.main {
+  width: min(900px, 92%);
+  margin: 0 auto;
+  padding: 65px 0 70px;
+  flex: 1;
+}
+
+
+/* ============================================================
+   HERO
+   ============================================================ */
+
+.hero {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.hero-icon {
+  width: 82px;
+  height: 82px;
+
+  margin: 0 auto 20px;
+
+  border-radius: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eaf4ff;
+  color: #1769aa;
+}
+
+.hero h2 {
+  margin: 0;
+
+  font-size: clamp(30px, 5vw, 42px);
+  line-height: 1.15;
+
+  letter-spacing: -1px;
+}
+
+.hero p {
+  max-width: 650px;
+
+  margin: 15px auto 0;
+
+  color: #667085;
+
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+
+/* ============================================================
+   SCANNER CARD
+   ============================================================ */
+
+.scanner-card {
+  background: #ffffff;
+
+  border: 1px solid #e4e8ef;
+  border-radius: 18px;
+
+  padding: 28px;
+
+  box-shadow:
+    0 10px 35px rgba(25, 45, 75, 0.06);
+}
+
+.scanner-card label {
+  display: block;
+
+  margin-bottom: 10px;
+
+  font-size: 14px;
+  font-weight: 650;
+
+  color: #344054;
+}
+
+.input-row {
+  display: flex;
+  gap: 12px;
+}
+
+.input-wrapper {
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 0 15px;
+
+  height: 54px;
+
+  border: 1px solid #d5dae3;
+  border-radius: 11px;
+
+  background: #ffffff;
+
+  color: #98a2b3;
+
+  transition: 0.2s ease;
+}
+
+.input-wrapper:focus-within {
+  border-color: #3688c7;
+
+  box-shadow:
+    0 0 0 3px rgba(54, 136, 199, 0.12);
+}
+
+.input-wrapper input {
+  width: 100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: #172033;
+
+  font-size: 15px;
+}
+
+.input-wrapper input::placeholder {
+  color: #a4adba;
+}
+
+.input-row button {
+  height: 54px;
+
+  padding: 0 23px;
+
+  border: none;
+  border-radius: 11px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  background: #1769aa;
+  color: #ffffff;
+
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease;
+}
+
+.input-row button:hover:not(:disabled) {
+  background: #12598f;
+  transform: translateY(-1px);
+}
+
+.input-row button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+
+/* ============================================================
+   ERROR
+   ============================================================ */
+
+.error-message {
+  margin-top: 16px;
+
+  padding: 13px 15px;
+
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background: #fff4f2;
+  color: #b42318;
+
+  font-size: 14px;
+}
+
+
+/* ============================================================
+   RESULT CARD
+   ============================================================ */
+
+.result-card {
+  margin-top: 28px;
+
+  background: #ffffff;
+
+  border: 1px solid #e4e8ef;
+  border-radius: 18px;
+
+  padding: 30px;
+
+  box-shadow:
+    0 10px 35px rgba(25, 45, 75, 0.06);
+
+  animation: resultAppear 0.3s ease;
+}
+
+@keyframes resultAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ============================================================
+   RESULT HEADER
+   ============================================================ */
+
+.result-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding-bottom: 24px;
+
+  border-bottom: 1px solid #edf0f4;
+}
+
+.result-icon {
+  width: 58px;
+  height: 58px;
+
+  border-radius: 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f2f7fb;
+  color: #1769aa;
+}
+
+.result-label {
+  margin: 0 0 4px;
+
+  color: #7a8495;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+.result-header h3 {
+  margin: 0;
+
+  font-size: 25px;
+
+  letter-spacing: -0.4px;
+}
+
+
+/* ============================================================
+   RISK SCORE
+   ============================================================ */
+
+.risk-section {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+
+  padding: 28px 0;
+}
+
+.risk-score {
+  width: 110px;
+  height: 110px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f2f7fb;
+
+  border: 8px solid #dcecf8;
+
+  color: #1769aa;
+
+  font-size: 28px;
+  font-weight: 750;
+}
+
+.score-label {
+  margin: 0 0 7px;
+
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.score-description {
+  margin: 0;
+
+  max-width: 480px;
+
+  color: #667085;
+
+  line-height: 1.5;
+
+  font-size: 14px;
+}
+
+
+/* ============================================================
+   PROBABILITIES
+   ============================================================ */
+
+.probability-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 14px;
+
+  margin-bottom: 24px;
+}
+
+.probability-card {
+  padding: 20px;
+
+  border: 1px solid #e7ebf1;
+  border-radius: 13px;
+
+  background: #fafbfd;
+}
+
+.probability-card p {
+  margin: 0 0 9px;
+
+  color: #667085;
+
+  font-size: 13px;
+}
+
+.probability-card strong {
+  font-size: 24px;
+
+  color: #172033;
+}
+
+
+/* ============================================================
+   SCANNED URL
+   ============================================================ */
+
+.scanned-url {
+  padding: 20px;
+
+  border-radius: 13px;
+
+  background: #f7f9fc;
+
+  margin-bottom: 24px;
+}
+
+.scanned-url h4,
+.reasons h4 {
+  margin: 0 0 10px;
+
+  font-size: 15px;
+}
+
+.scanned-url p {
+  margin: 0;
+
+  color: #596579;
+
+  font-size: 14px;
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   REASONS
+   ============================================================ */
+
+.reasons {
+  padding-top: 4px;
+}
+
+.reasons ul {
+  list-style: none;
+
+  padding: 0;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reasons li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 12px 14px;
+
+  border-radius: 10px;
+
+  background: #f8fafc;
+
+  color: #475467;
+
+  font-size: 14px;
+
+  line-height: 1.45;
+}
+
+.reasons li svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.footer {
+  padding: 22px;
+
+  text-align: center;
+
+  border-top: 1px solid #e5e9f0;
+
+  background: #ffffff;
+
+  color: #8a94a6;
+
+  font-size: 12px;
+}
+
+
+/* ============================================================
+   LOADING ANIMATION
+   ============================================================ */
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE DESIGN
+   ============================================================ */
+
+@media (max-width: 700px) {
+
+  .header {
+    padding: 16px 5%;
+  }
+
+  .main {
+    width: 92%;
+    padding: 45px 0 50px;
+  }
+
+  .input-row {
+    flex-direction: column;
+  }
+
+  .input-row button {
+    width: 100%;
+  }
+
+  .probability-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .risk-section {
+    align-items: flex-start;
+  }
+
+  .risk-score {
+    width: 90px;
+    height: 90px;
+
+    font-size: 23px;
+
+    border-width: 6px;
+  }
+
+  .result-card,
+  .scanner-card {
+    padding: 22px;
+  }
+}
